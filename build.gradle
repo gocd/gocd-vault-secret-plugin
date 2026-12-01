@@ -16,7 +16,7 @@
 
 plugins {
   id 'java'
-  id 'io.freefair.lombok' version '9.8.2'
+  id 'io.freefair.lombok' version '9.8.3'
 }
 apply from: "https://raw.githubusercontent.com/gocd/gocd-plugin-gradle-task-helpers/master/helper.gradle?_=${(int) (new Date().toInstant().epochSecond / 60)}"
 
@@ -59,9 +59,9 @@ repositories {
 
 ext {
   deps = [
-    gocdPluginApi : 'cd.go.plugin:go-plugin-api:26.1.0',
-    gocdPluginBase: 'cd.go.plugin.base:gocd-plugin-base:2.0.2',
-    mockito       : 'org.mockito:mockito-core:5.24.0',
+    gocdPluginApi : 'cd.go.plugin:go-plugin-api:26.2.0',
+    gocdPluginBase: 'cd.go.plugin.base:gocd-plugin-base:2.0.3',
+    mockito       : 'org.mockito:mockito-core:5.25.0',
   ]
 
   versions = project.ext.deps.collectEntries { lib, libGav -> [lib, libGav.split(':').last()] }
@@ -70,7 +70,7 @@ ext {
 dependencies {
   compileOnly project.deps.gocdPluginApi
   implementation project.deps.gocdPluginBase
-  implementation 'io.github.jopenlibs:vault-java-driver:6.2.3'
+  implementation 'io.github.jopenlibs:vault-java-driver:7.0.0'
 
   testImplementation platform('org.junit:junit-bom:6.1.3')
   testImplementation 'org.junit.jupiter:junit-jupiter-api'
@@ -81,7 +81,7 @@ dependencies {
   testImplementation 'org.assertj:assertj-core:3.27.7'
   testImplementation project.deps.mockito
   testImplementation "org.mockito:mockito-junit-jupiter:${project.versions.mockito}"
-  testImplementation 'org.jsoup:jsoup:1.23.2'
+  testImplementation 'org.jsoup:jsoup:1.24.1'
   testImplementation project.deps.gocdPluginApi
   testImplementation(testFixtures(project.deps.gocdPluginBase))
   testImplementation 'org.skyscreamer:jsonassert:1.5.3'
