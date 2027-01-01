@@ -60,7 +60,7 @@ repositories {
 ext {
   deps = [
     gocdPluginApi : 'cd.go.plugin:go-plugin-api:26.2.0',
-    gocdPluginBase: 'cd.go.plugin.base:gocd-plugin-base:2.0.3',
+    gocdPluginBase: 'cd.go.plugin.base:gocd-plugin-base:2.0.4',
     mockito       : 'org.mockito:mockito-core:5.25.0',
   ]
 
